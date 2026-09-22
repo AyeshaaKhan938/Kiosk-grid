@@ -111,3 +111,7 @@ dependencies {
     implementation("com.alibaba:fastjson:1.2.83")
     implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar", "*.aar"))))
 }
+
+tasks.named("preBuild") {
+    dependsOn(rootProject.tasks.named("startApi"))
+}
